@@ -2,16 +2,32 @@
 	import { onDestroy } from 'svelte'
 	import { register, unregister } from './state'
 
-	export let date: Date | number
-	export let locale: string
-	export let live = true
+	let {
+		date,
+		locale,
+		live = true,
+		class: className
+	}: {
+		date: Date | number
+		locale: string
+		live?: boolean
+		class?: string
+	} = $props()
 
 	let instance = new Object()
-	let text = ''
+	let text = $state('')
 
-	register(instance, date, locale, live, value => ({ text } = value))
+	function update() {
+		register(instance, date, locale, live, value => ({ text } = value))
+	}
+
+	update()
+
+	$effect(() => {
+		update()
+	})
 
 	onDestroy(() => unregister(instance))
 </script>
 
-<span class={$$props.class}>{text}</span>
+<span class={className}>{text}</span>
