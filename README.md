@@ -43,6 +43,22 @@ Options include:
 - `date` the Date or number to base the relative time on
 - `locale` the locale to use - defaults to browser default (`window.navigator.language`)
 - `live` whether to update live - defaults to true
+- `render` optional function to render the node - defaults to setting `.textContent`
+
+#### Custom Usage
+
+If you need to apply additional styling based on the relative time, pass a `render` function. It receives the element together with the formatted `text`, `seconds`, `count`, and `units` values, which you can use for CSS or other DOM output. Checkout the "styled" route for an example.
+
+```svelte
+<span {@attach relativeTime({
+	...options,
+	render: (node, { text, count, units }) => {
+		node.textContent = text
+		node.dataset.count = String(count)
+		node.dataset.units = units
+	}
+})}></span>
+```
 
 ### Component Version
 
@@ -62,10 +78,6 @@ const locale = 'en' // see note about on how to avoid hard coding this for SSR
 ```svelte
 <RelativeTime class="font-semibold" {date} {locale} />
 ```
-
-#### Custom Usage
-
-If you need to apply additional styling based on the relative time, you can create your own component to use the additional `seconds`, `count`, and `units` properties in a callback (together with the formatted text) that can be used to determine any CSS or other DOM output required. Checkout the "styled" route for an example.
 
 ## Performance
 
