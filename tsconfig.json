@@ -2,10 +2,12 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"sourceMap": true,
-		"strict": true
+		"strict": true,
+		"types": ["$app/types", "vitest/globals"]
 	},
 	"include": [
 		"src",
+		"tests",
 		"vite.config.ts"
 	]
 }
